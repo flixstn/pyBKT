@@ -97,7 +97,7 @@ def convert_data(url, skill_name, defaults=None, model_type=None, gs_refs=None, 
     # sort by the order in which the problems were answered
     if "order_id" in defaults:
         df[defaults["order_id"]] = df[defaults["order_id"]].apply(lambda x: int(x))
-        df.sort_values(defaults["order_id"], inplace=True)
+        df.sort_values(defaults["order_id"])
     
     if "user_id" not in defaults:
         raise KeyError("user id default column not specified")
@@ -115,7 +115,7 @@ def convert_data(url, skill_name, defaults=None, model_type=None, gs_refs=None, 
         raise KeyError("specified skill name default column not in data")
     
     # make sure all responses of the same user are grouped together with stable sorting
-    df.sort_values(defaults["user_id"], kind="mergesort", inplace=True)
+    df.sort_values(defaults["user_id"], kind="mergesort")
     
     if "original" in df.columns:
         df = df[(df["original"]==1)]
