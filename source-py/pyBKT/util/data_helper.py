@@ -18,7 +18,8 @@ def convert_data(url, skill_name, defaults=None, model_type=None, gs_refs=None, 
         multilearn, multiprior, multipair, multigs = model_type
     else:
         multilearn, multiprior, multipair, multigs = [False] * 4
-    pd.set_option('mode.chained_assignment', None)
+    # Deprecated for >= pandas 3.1.2 -> unit test will fail
+    #pd.set_option('mode.chained_assignment', None)
     df = None
 
     if not isinstance(skill_name, str):
